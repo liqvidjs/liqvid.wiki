@@ -8,5 +8,8 @@
 `ffmpeg -i name.webm name.mp4`
 
 4. Join audio audio files into a single file---this is necessary due to the [Web Autoplay Policy](https://developer.mozilla.org/en-US/docs/Web/Media/Autoplay_guide#The_play()_method)
+
+https://trac.ffmpeg.org/wiki/Concatenate#demuxer
+
 4. Generate thumbnails for the video using the [browser extension](https://github.com/ysulyma/re-thumbs-extension)
 6. Make sure there is CSS to load custom fonts etc.
