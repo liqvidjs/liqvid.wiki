@@ -29,6 +29,8 @@ function Form() {
 
 ### Fat fingers
 
+Controls need a larger clickable area on mobile. You can use the following to increase the clickable area of an HTML component:
+
 ```CSS
 .fat-fingers {
   position: relative;
@@ -45,6 +47,8 @@ function Form() {
 ```
 
 We learned this trick from https://front-back.com/expand-clickable-areas-for-a-better-touch-experience/.
+
+For SVG components, such as a `<circle/>`, you can use a duplicate element which is a bit larger and has `fill: transparent`.
 
 ### Click events
 
