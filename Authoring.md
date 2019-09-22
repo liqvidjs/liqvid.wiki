@@ -1,8 +1,14 @@
 # Authoring
 
 ## Forms
-In order for a component to receive keyboard input, you need to disable the keyboard controls.
+In order for a component to receive keyboard input, you need to disable the keyboard controls. There is also a strange bug in iOS Safari where input components need to be manually focused.
+
+
 ```tsx
+import {useCallback, useContext, useState} from "react";
+import {Player, Utils} from "ractive-player";
+const {onClick} = Utils.mobile;
+
 function Form() {
   const player = useContext(Player.Context);
   const [value, setValue] = useState("Alice");
@@ -11,9 +17,35 @@ function Form() {
   return (
     <form>
       <input
+        {...onClick((e: React.SyntheticEvent<HTMLInputElement>) => e.currentTarget.focus())}
         onBlur={player.resumeKeyCapture} onFocus={player.suspendKeyCapture}
         onChange={handler} value={value}/>
     </form>
   );
 }
 ```
+
+## Mobile
+
+### Fat fingers
+
+```CSS
+.fat-fingers {
+  position: relative;
+}
+    
+.fat-fingers::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: -10px;
+  right: -10px;
+}
+```
+
+We learned this trick from https://front-back.com/expand-clickable-areas-for-a-better-touch-experience/.
+
+### Click events
+
+Click events do not work reliably on mobile devices; one should use touch events instead. We provide an [onClick](https://github.com/ysulyma/ractive-player/blob/master/src/utils/mobile.ts#L9) helper for this.
