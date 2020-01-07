@@ -16,7 +16,11 @@ Times are generally represented as numbers representing milliseconds since the b
 
 ### Script
 
-A `Script` augments a `Playback` by distinguishing specific timepoints, which we call **markers** (*cue* would also be appropriate, but that conflicts with WebVTT Cues). A marker is a triple `[name: string, start: number, end: number]`, where `start` and `end` are times in the sense of the previous section. However, when creating a script a marker may be specified as a pair `[name: string, duration: number]`
+A `Script` augments a `Playback` by distinguishing specific timepoints, which we call **markers** (*cue* would also be appropriate, but that conflicts with WebVTT Cues).
+
+#### Markers
+
+A **marker** is a triple `[name: string, start: number, end: number]`, where `start` and `end` are times in the sense of the previous section. However, when creating a `Script` a marker may be specified as a pair `[name: string, duration: number]`.
 
 ### Player
 
@@ -74,10 +78,18 @@ This can be styled to a certain extent with the following CSS variables:
 
 It is important that `Playback` and `Script` do not depend on React, and could be used without `Player` (for example, you could use this library to make an interactive audio player). Eventually we will be more agnostic about templating systems, so that e.g. Vue or Custom Elements could be used instead of (or in conjunction with) React.
 
+### ReplayData
+
+This is a common pattern in RP elements replaying something recorded by the author (cursor movements, typing, etc.). It is not part of the JavaScript code, but is exported from the TypeScript.
+```typescript
+type ReplayData<K> = [number, K][];
+```
+The numbers represent durations in milliseconds. Thus, a piece of `ReplayData` is usually paired with a `start` attribute for replaying, but `ReplayData` itself does not involve absolute times, so it can be moved around easily.
+
+<!--
 ## History
 
 Knowing the history of this project may help to understand some of the design decisions. The idea of a medium synthesizing---and dissolving the difference between--video and interactive text, as well as the word *ractive*, came from reading Neal Stephenson's [The Diamond Age](https://en.wikipedia.org/wiki/The_Diamond_Age) in 2012/2013. (Though the ractives in The Diamond Age are much more powerful than this module is.)
 
 At the time, I tried to build something like this using a lot of XML and XSLT, and later Custom Elements (React didn't exist yet, plus I used to really Believe in XML). The basic model was to record an ordinary video, then add Javascript events to fire at specific timepoints and control the video.
-
-(Add more here)
+-->
