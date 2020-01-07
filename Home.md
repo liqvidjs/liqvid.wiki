@@ -8,11 +8,11 @@ TODO: link minimal working example
 
 In my experience, the process of creating a ractive can be divided into three phases. This does not include the creative phase of deciding *what* you want to say, which is usually the hardest part.
 
-* [Authoring](/ysulyma/ractive-player/wiki/Authoring) This is when you write HTML/CSS/Javascript for your ractive.
+1. [Authoring](/ysulyma/ractive-player/wiki/Authoring) This is when you write HTML/CSS/Javascript for your ractive.
 
-* [Recording](/ysulyma/ractive-player/wiki/Recording) This is when you record audio and other interactions.
+2. [Recording](/ysulyma/ractive-player/wiki/Recording) This is when you record audio and other interactions.
 
-* [Mastering](/ractive-player/wiki/Mastering) This is for the finishing touches on a video, ensuring cross-platform compatibility, etc.
+3. [Mastering](/ractive-player/wiki/Mastering) This is for the finishing touches on a video, ensuring cross-platform compatibility, etc.
 
 The above links provide practical advice on the issues that arise in each phase.
 
