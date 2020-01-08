@@ -53,3 +53,10 @@ For SVG components, such as a `<circle/>`, you can use a duplicate element which
 ### Click events
 
 Click events do not work reliably on mobile devices; one should use touch events instead. We provide an [onClick](https://github.com/ysulyma/ractive-player/blob/master/src/utils/mobile.ts#L9) helper for this.
+
+### Scroll events
+
+*(coming in v2.0)* On mobile, `Player` intercepts `touchmove` events to prevent scrolling of the window. This can cause problems with scrolling in elements with `overflow: auto` and variants. To ensure an element can be scrolled, write
+```typescript
+<div onTouchMove={Player.allowScroll}>
+```
