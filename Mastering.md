@@ -11,5 +11,9 @@
 
 https://trac.ffmpeg.org/wiki/Concatenate#demuxer
 
+**Warning** The browser AudioRecorder may not encode the duration of the recording, which will screw up joining. To fix this, do
+
+`ffmpeg -i name.webm -c copy out.webm; mv out.webm name.webm`
+
 4. Generate thumbnails for the video using the [browser extension](https://github.com/ysulyma/re-thumbs-extension)
 6. Make sure there is CSS to load custom fonts etc.
