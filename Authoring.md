@@ -57,6 +57,6 @@ Click events do not work reliably on mobile devices; one should use touch events
 ### Scroll events
 
 *(coming in v2.0)* On mobile, `Player` intercepts `touchmove` events to prevent scrolling of the window. This can cause problems with scrolling in elements with `overflow: auto` and variants. To ensure an element can be scrolled, write
-```typescript
+```tsx
 <div onTouchMove={Player.allowScroll}>
 ```
